@@ -1,16 +1,41 @@
-# "Microservices with Go" course project
+# Ride-Sharing Platform
 
-Get the starter code [here](https://github.com/SelfMadeEngineerCode/microservices-go-starter)!
+## Overview
 
-In this project‑driven course, you’ll build the backend microservices system for a Uber‑style ride‑sharing app from the ground up—using Go, Docker, and Kubernetes.
+A microservices-based ride-sharing application built with Go, featuring real-time trip management, driver services, payment processing, and a web frontend. The system uses event-driven architecture for scalability and includes distributed tracing for observability.
 
-By the end, you’ll have a fully deployed, horizontally scalable ride‑sharing system that’s ready for real traffic. Plus, you’ll walk away with reusable template for building future distributed projects—accelerating your path to become a lead engineer.
+## Features
 
-Check it out at: https://www.selfmadeengineer.com/
+- Real-time trip booking and management
+- Driver location and availability tracking
+- Secure payment processing
+- Event-driven communication with RabbitMQ
+- Distributed tracing with Jaeger
+- Containerized deployment with Docker and Kubernetes
+- Web-based user interface
 
-<div align="center">
-  <img src="./assets/images/thumbnail.png" alt="Thumbnail" width="600">
-</div>
+## Tech Stack
+
+- **Backend Services:** Go, gRPC, Protocol Buffers
+- **Messaging:** RabbitMQ
+- **Database:** MongoDB
+- **Frontend:** Next.js, TypeScript, Tailwind CSS
+- **Infrastructure:** Docker, Kubernetes, Jaeger
+- **Development Tools:** Tilt, Makefile
+
+## Architecture
+
+The application follows a microservices architecture with the following core services:
+
+- **API Gateway:** Entry point for client requests, handles routing and load balancing
+- **Driver Service:** Manages driver registration, location updates, and availability
+- **Trip Service:** Handles trip creation, matching drivers to riders, and trip lifecycle
+- **Payment Service:** Processes payments and handles billing
+- **Web Frontend:** User interface for booking rides and viewing trip status
+
+Services communicate via gRPC for synchronous calls and RabbitMQ for asynchronous events. Shared libraries handle common functionality like database connections, messaging, and tracing.
+
+For detailed architecture diagrams, see [docs/architecture/](docs/architecture/).
 
 ## Trip Scheduling Flow
 [![](https://mermaid.ink/img/pako:eNqNVt9v2jAQ_lcsP21qGvGjZSEPlSpaTX1YxWDVpAmpMvZBIkicOQ6UVf3fd4mdEgcKzQOK47v7vjt_d-aVcimAhnSW5vC3gJTDXcyWiiWzlOCTMaVjHmcs1eQpB3X49Xb88J1p2LLd4d4vFWdTUJuYw-HmnYo3oM5sH34fs10Cqf7Qb6oRFL-bnZLz5c3NnmRIRgrwteJGJmXOuTa2eyP0aFAPyXIyHtWO5YaxN7-PEoNJpNrM1nOSCw3Y_QuPWLq0nBvWl4h30fIos_Bhg5n6vMIVDTgVLyNN5II4LO9L65A8wrbyJimAyAkjwlbSBHBwENisQ2vl80T4pfezapbGRW1RHckkYaloILMNi9dsvgYXtHUQv2E-lXwF-hCccQ5ZE3sNiwZ0A_O2sjSw6oPTbB_nWbT3TB3dGEiykGrLlABBtCQTNp_H-sdP8sUwK3EmkGcS2-lnAQV8rUtwVCchGSvJIc8tJ2KoMGxDjxSZKIVapZZrpovc9_2j4nF7whGPifvM8jxepp8XkW2SzAQmOVKMZXoyF6_Nwq5bunetkLxp2HfIUQR8JQts5Bqz9DJGx3K1ZtZdHAVpCc9mZStkc3s-0WZtTFukOsGnB5QeE7u6PM4gKScQsozktmF_TmuN1qidUHZJa6q9V04m2RowlrV1SnbQc5GUq33YacFL_R2faHtPzxXt0ZN1O-6iXbRW1Zu4HxeiqjTJivk6ziPTcp-U1aXD-NPgZ46a21KL061Qj6kzc38_facarzCyv1tOdGgVk7OUpCipOSxjZEI9moBKWCzwKn8tQ8yojiCBGQ3xVTC1muEV_4Z2rNByuks5DbUqwKNKFsuIhgu2znFlZo79C1Cb4L36R8rmkoav9IWGvW_-1XVn0O_1-kE3GAyHgUd3-Lnb8fu9frc_xKfbvQ6CN4_-qyJ0_KDX7Q86QTDoDAfD66ve23_1IPGQ?type=png)](https://mermaid.live/edit#pako:eNqNVt9v2jAQ_lcsP21qGvGjZSEPlSpaTX1YxWDVpAmpMvZBIkicOQ6UVf3fd4mdEgcKzQOK47v7vjt_d-aVcimAhnSW5vC3gJTDXcyWiiWzlOCTMaVjHmcs1eQpB3X49Xb88J1p2LLd4d4vFWdTUJuYw-HmnYo3oM5sH34fs10Cqf7Qb6oRFL-bnZLz5c3NnmRIRgrwteJGJmXOuTa2eyP0aFAPyXIyHtWO5YaxN7-PEoNJpNrM1nOSCw3Y_QuPWLq0nBvWl4h30fIos_Bhg5n6vMIVDTgVLyNN5II4LO9L65A8wrbyJimAyAkjwlbSBHBwENisQ2vl80T4pfezapbGRW1RHckkYaloILMNi9dsvgYXtHUQv2E-lXwF-hCccQ5ZE3sNiwZ0A_O2sjSw6oPTbB_nWbT3TB3dGEiykGrLlABBtCQTNp_H-sdP8sUwK3EmkGcS2-lnAQV8rUtwVCchGSvJIc8tJ2KoMGxDjxSZKIVapZZrpovc9_2j4nF7whGPifvM8jxepp8XkW2SzAQmOVKMZXoyF6_Nwq5bunetkLxp2HfIUQR8JQts5Bqz9DJGx3K1ZtZdHAVpCc9mZStkc3s-0WZtTFukOsGnB5QeE7u6PM4gKScQsozktmF_TmuN1qidUHZJa6q9V04m2RowlrV1SnbQc5GUq33YacFL_R2faHtPzxXt0ZN1O-6iXbRW1Zu4HxeiqjTJivk6ziPTcp-U1aXD-NPgZ46a21KL061Qj6kzc38_facarzCyv1tOdGgVk7OUpCipOSxjZEI9moBKWCzwKn8tQ8yojiCBGQ3xVTC1muEV_4Z2rNByuks5DbUqwKNKFsuIhgu2znFlZo79C1Cb4L36R8rmkoav9IWGvW_-1XVn0O_1-kE3GAyHgUd3-Lnb8fu9frc_xKfbvQ6CN4_-qyJ0_KDX7Q86QTDoDAfD66ve23_1IPGQ)
@@ -18,32 +43,17 @@ Check it out at: https://www.selfmadeengineer.com/
 
 
 
-## Installation
-The project requires a couple tools to run, most of which are part of many developer's toolchains.
+## Prerequisites
 
 - Docker
-- Go
+- Go (version 1.23+)
 - Tilt
-- A local Kubernetes cluster
+- A local Kubernetes cluster (Minikube, Docker Desktop, or cloud-based)
+- kubectl
 
-### MacOS
+## Installation
 
-1. Install Homebrew from [Homebrew's official website](https://brew.sh/)
-
-2. Install Docker for Desktop from [Docker's official website](https://www.docker.com/products/docker-desktop/)
-
-3. Install Minikube from [Minikube's official website](https://minikube.sigs.k8s.io/docs/)
-
-4. Install Tilt from [Tilt's official website](https://tilt.dev/)
-
-5. Install Go on MacOS using Homebrew:
-```bash
-brew install go
-```
-
-6. Make sure [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/) is installed.
-
-### Windows (WSL)
+### Windows (WSL) / Linux
 
 This is a step by step guide to install Go on Windows using WSL.
 You can either install via WSL (recommended) or using powershell (not covered, but similar to WSL).
@@ -67,28 +77,30 @@ sudo tar -xvf go1.23.0.linux-amd64.tar.gz
 # 3. Move the extracted folder to /usr/local
 sudo mv go /usr/local
 
-# 4. Add Go to PATH (following the steps from the video)
-cd ~
-explorer.exe .
-
-# Open .bashrc file and add following lines at the bottom and save the file.
+# 4. Add Go to PATH
+Edit your ~/.bashrc or ~/.profile file and add the following lines at the bottom:
 export GOROOT=/usr/local/go
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+
+# Reload the profile
+source ~/.bashrc
 
 # 5. Verify the installation
 go version
 ```
 
-6. Make sure [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/) is installed.
+6. Install kubectl: Follow the [official installation guide](https://kubernetes.io/docs/tasks/tools/)
 
-## Run
+## Running Locally
 
 ```bash
 tilt up
 ```
 
-## Monitor
+This will start all services in the local Kubernetes cluster using Tilt for development orchestration.
+
+## Monitoring
 
 ```bash
 kubectl get pods
@@ -129,7 +141,7 @@ docker build -t {REGION}-docker.pkg.dev/{PROJECT_ID}/ride-sharing/trip-service:l
 docker build -t {REGION}-docker.pkg.dev/{PROJECT_ID}/ride-sharing/payment-service:latest --platform linux/amd64 -f infra/production/docker/payment-service.Dockerfile .
 ```
 
-## 3. Create a Artifact Registry repository
+## 3. Create an Artifact Registry repository
 Go to Google Cloud > Artifact Registry and manually create a docker repository to host your project images. 
 
 
@@ -149,7 +161,7 @@ You can either run a `gcloud` command to start a GKE cluster or manually create 
 Connect to your remote cluster and apply the kubernetes manifests.
 
 ```bash
-gcloud container clusters get-credentials ride-sharing --region {REGION}--project {PROJECT_ID}
+gcloud container clusters get-credentials ride-sharing --region {REGION} --project {PROJECT_ID}
 ```
 
 Next, upload each manifest by hand to make sure the correct order is maintained.
